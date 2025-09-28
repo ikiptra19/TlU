@@ -1,0 +1,128 @@
+/* css/style.css
+   Custom styles & small helpers (menggunakan Tailwind untuk mayoritas styling)
+*/
+
+/* Basic resets (Tailwind sudah cukup, tapi ini melengkapi) */
+html,body { height:100%; }
+
+/* Navigation link style */
+.nav-link {
+  color: rgba(255,255,255,0.95);
+  font-weight:600;
+  transition: color .2s;
+}
+.nav-link:hover { color: rgba(255,255,255,0.85); }
+
+/* Card style used in services */
+.card {
+  background: white;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 18px rgba(8, 63, 113, 0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(8, 63, 113, 0.08); }
+
+/* Make hero image dark overlay smoother on mobile */
+@media (max-width: 640px) {
+  .hero-overlay { background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.55)); }
+}
+
+/* Floating WhatsApp button shadow */
+#waBtn { box-shadow: 0 10px 30px rgba(16, 185, 129, 0.18); }
+
+/* Mobile menu visible class toggling handled in JS */
+/* ================================
+   RESPONSIVE ORIENTATION SETTINGS
+   ================================ */
+
+/* 📱 Mode Potrait (layar tegak) */
+@media screen and (orientation: portrait) {
+  body {
+    font-size: 1rem; /* Sedikit lebih besar untuk keterbacaan */
+  }
+
+  header img.logo,
+  header .h-10 {
+    height: 2.5rem !important;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem !important;
+  }
+
+  .hero p {
+    font-size: 1rem !important;
+  }
+
+  /* Galeri: tampil 2 kolom di portrait */
+  #gallery .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Tim: tampil 2 kolom di portrait */
+  #team .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Kurangi padding section agar pas di layar kecil */
+  section {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+/* 💻 Mode Landscape (layar miring) */
+@media screen and (orientation: landscape) {
+  body {
+    font-size: 0.95rem;
+  }
+
+  header {
+    padding: 0.5rem 0 !important;
+  }
+
+  .hero {
+    min-height: 100vh; /* penuhi layar landscape */
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  /* Galeri: tampil 4 kolom di landscape */
+  #gallery .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  /* Tim: tampil 4 kolom di landscape */
+  #team .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  /* Visi & Misi: tampil berdampingan penuh */
+  #vision .md\\:flex {
+    flex-direction: row !important;
+  }
+}
+/* Video promo section */
+#promo video {
+  max-height: 500px;
+  object-fit: cover;
+  border: 3px solid rgb(255, 255, 255);
+}
+#promo h2 {
+  color: #3b82f6;
+}
+#promo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: none;
+  object-fit: cover;
+}
+
